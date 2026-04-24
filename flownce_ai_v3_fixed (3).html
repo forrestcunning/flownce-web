@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07070d;--s1:#0f0f18;--s2:#16161f;--s3:#1e1e2a;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#eeeef5;--muted:#55556a;--muted2:#8888a0;
+  --green:#00e5a0;--gdim:rgba(0,229,160,0.09);
+  --red:#ff4060;--rdim:rgba(255,64,96,0.1);
+  --amber:#ffb020;--adim:rgba(255,176,32,0.1);
+  --r:12px;--rs:8px;--rx:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh}
+body{max-width:600px;margin:0 auto;padding:24px 16px 80px}
+.hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.logo{font-size:22px;font-weight:800;letter-spacing:-1px;line-height:1}
+.logo em{color:var(--green);font-style:normal}
+.logo-sub{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.14em;margin-top:3px;text-transform:uppercase}
+.hdr-r{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-family:'DM Mono',monospace;letter-spacing:.08em;color:var(--green);background:var(--gdim);border:1px solid rgba(0,229,160,.2);border-radius:99px;padding:4px 10px;margin-bottom:4px}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.edu{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace}
+.mkts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px}
+.mkt{padding:10px 4px 8px;border-radius:var(--rs);border:1px solid var(--border);background:var(--s1);text-align:center;cursor:pointer;transition:all .15s;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em;user-select:none}
+.mkt:hover{border-color:var(--border2);color:var(--muted2)}
+.mkt.on{background:var(--gdim);border-color:rgba(0,229,160,.3);color:var(--green)}
+.mkt-ico{font-size:17px;display:block;margin-bottom:3px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--s1);border:1px solid var(--border);border-radius:var(--rs);padding:3px;margin-bottom:14px;gap:3px}
+.tab{padding:9px;font-size:11px;font-weight:700;cursor:pointer;text-align:center;border-radius:5px;color:var(--muted);transition:all .15s;border:none;background:transparent;font-family:'Syne',sans-serif}
+.tab.on{background:var(--s3);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.clbl{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:10px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:10px;padding:5px 9px;border-radius:99px;border:1px solid var(--border);color:var(--muted2);cursor:pointer;transition:all .12s;font-family:'DM Mono',monospace;background:var(--s2)}
+.chip:hover{border-color:rgba(0,229,160,.4);color:var(--green);background:var(--gdim)}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:10px;color:var(--muted2);margin-bottom:4px;font-family:'DM Mono',monospace;letter-spacing:.04em}
+.f input,.f select,.f textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:var(--rx);padding:9px 11px;font-size:13px;color:var(--text);outline:none;font-family:'Syne',sans-serif;transition:border-color .15s;-webkit-appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:rgba(0,229,160,.35);background:var(--s3)}
+.f input.shake{border-color:rgba(255,64,96,.5)!important;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.f textarea{resize:none;height:78px;line-height:1.65}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%2355556a' d='M5 7L0 2h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px;cursor:pointer}
+.f select option{background:#16161f}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upzone{border:1.5px dashed var(--border);border-radius:var(--rs);padding:24px 14px;text-align:center;cursor:pointer;transition:all .15s;margin-bottom:12px;background:var(--s2)}
+.upzone:hover,.upzone.drag{border-color:rgba(0,229,160,.4);background:var(--gdim)}
+.upzone-ico{font-size:28px;margin-bottom:7px}
+.upzone-ttl{font-size:13px;font-weight:700;margin-bottom:3px}
+.upzone-sub{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+.preview{width:100%;border-radius:var(--rx);display:block;margin-bottom:7px;max-height:260px;object-fit:contain}
+.rm{font-size:11px;color:var(--muted);cursor:pointer;font-family:'DM Mono',monospace;transition:color .12s;text-align:center}
+.rm:hover{color:var(--red)}
+.btn{width:100%;padding:12px;font-size:13px;font-weight:800;border-radius:var(--rs);border:none;background:var(--green);color:#000;cursor:pointer;transition:all .15s;letter-spacing:.02em;font-family:'Syne',sans-serif;margin-top:2px}
+.btn:hover:not(:disabled){background:#1ffdb5;box-shadow:0 0 24px rgba(0,229,160,.35);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:.28;cursor:not-allowed}
+.spin-wrap{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:34px;text-align:center;margin-bottom:12px}
+.spin{width:24px;height:24px;border:2px solid var(--border2);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-msg{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.06em}
+.result{background:var(--s1);border:1px solid rgba(0,229,160,.15);border-radius:var(--r);padding:20px;margin-bottom:12px;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.rt{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.r-asset{font-size:19px;font-weight:800;letter-spacing:-.5px}
+.r-mkt{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px;letter-spacing:.04em}
+.vd{font-size:10px;font-weight:800;padding:5px 14px;border-radius:99px;letter-spacing:.1em;font-family:'DM Mono',monospace;flex-shrink:0}
+.vl{background:var(--gdim);color:var(--green);border:1px solid rgba(0,229,160,.25)}
+.vs{background:var(--rdim);color:var(--red);border:1px solid rgba(255,64,96,.25)}
+.vw{background:var(--adim);color:var(--amber);border:1px solid rgba(255,176,32,.25)}
+.va{background:var(--rdim);color:var(--red);border:1px solid rgba(255,64,96,.25)}
+.cbar{margin-bottom:16px}
+.crow{display:flex;justify-content:space-between;margin-bottom:5px}
+.clbl2{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.cnum{font-size:9px;font-family:'DM Mono',monospace;font-weight:600}
+.ctrack{height:3px;background:var(--s3);border-radius:99px;overflow:hidden}
+.cfill{height:100%;border-radius:99px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.lvls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.lvl{background:var(--s2);border-radius:var(--rx);padding:12px}
+.lvl-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace;margin-bottom:4px}
+.lvl-v{font-size:13px;font-weight:700;letter-spacing:-.3px;line-height:1.2}
+.lvl-s{font-size:10px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace}
+.ce{color:var(--green)}.csl{color:var(--red)}.ct1{color:var(--green)}.ct2{color:#00c87a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.stat{background:var(--s2);border-radius:var(--rx);padding:10px}
+.stat-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace;margin-bottom:3px}
+.stat-v{font-size:12px;font-weight:700}
+.div{height:1px;background:var(--border);margin:12px 0}
+.tblk{font-size:13px;line-height:1.8;color:var(--muted2);background:var(--s2);border-radius:var(--rx);padding:13px;margin-bottom:12px}
+.tblk-l{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.lesson{background:linear-gradient(135deg,rgba(0,229,160,.08),rgba(0,229,160,.04));border:1px solid rgba(0,229,160,.14);border-radius:var(--rx);padding:13px;margin-bottom:12px}
+.lesson-l{font-size:9px;color:var(--green);font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;font-weight:600}
+.lesson-b{font-size:12px;color:rgba(0,229,160,.75);line-height:1.7}
+.wait-box{background:var(--adim);border:1px solid rgba(255,176,32,.2);border-radius:var(--rx);padding:13px;margin-bottom:12px;font-size:12px;color:var(--amber);font-family:'DM Mono',monospace;line-height:1.6}
+.fups{display:flex;gap:5px;flex-wrap:wrap}
+.fup{font-size:10px;padding:6px 12px;border-radius:99px;border:1px solid var(--border2);color:var(--muted2);cursor:pointer;transition:all .12s;background:transparent;font-family:'Syne',sans-serif;font-weight:600}
+.fup:hover{border-color:rgba(0,229,160,.4);color:var(--green);background:var(--gdim)}
+.fup-ans{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;animation:up .25s ease}
+.fup-q{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.fup-b{font-size:13px;line-height:1.75;color:var(--muted2)}
+.hist{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.hi{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)}
+.hi:last-child{border-bottom:none;padding-bottom:0}
+.hi:first-child{padding-top:0}
+.hi-a{font-size:12px;font-weight:700;min-width:70px}
+.hi-m{font-size:10px;color:var(--muted);flex:1;font-family:'DM Mono',monospace}
+.err{background:var(--rdim);border:1px solid rgba(255,64,96,.2);border-radius:var(--rx);padding:12px 14px;font-size:12px;color:var(--red);font-family:'DM Mono',monospace;margin-bottom:12px;line-height:1.6}
+.pw{text-align:center;margin-top:28px;font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.06em}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+.apikey-bar{background:var(--s1);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:12px;overflow:hidden}
+.apikey-toggle{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;cursor:pointer;font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2);letter-spacing:.04em;user-select:none;transition:color .15s}
+.apikey-toggle:hover{color:var(--text)}
+.apikey-toggle .key-ico{font-size:12px;margin-right:6px}
+.apikey-toggle .key-badge{font-size:9px;padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.06em}
+.key-badge.set{background:var(--gdim);color:var(--green);border:1px solid rgba(0,229,160,.25)}
+.key-badge.unset{background:var(--adim);color:var(--amber);border:1px solid rgba(255,176,32,.25)}
+.apikey-panel{padding:0 13px 13px;border-top:1px solid var(--border)}
+.apikey-note{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;line-height:1.6;margin-top:4px}
+.apikey-note a{color:var(--muted2);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="logo">FLOWNCE<em> AI</em></div>
+    <div class="logo-sub">Trade Advisor</div>
+  </div>
+  <div class="hdr-r">
+    <div class="badge">FREE · NO SIGNUP</div>
+    <div class="edu">Educational use only</div>
+  </div>
+</div>
+
+<div class="apikey-bar">
+  <div class="apikey-toggle" onclick="toggleApiKey()">
+    <span><span class="key-ico">🔑</span>API Key <span style="color:var(--muted);font-size:9px;margin-left:4px">— required outside Claude.ai</span></span>
+    <span class="key-badge unset" id="key-badge">NOT SET</span>
+  </div>
+  <div class="apikey-panel" id="apikey-panel" style="display:none">
+    <div class="f" style="margin-top:11px;margin-bottom:5px">
+      <label>Anthropic API Key</label>
+      <input type="password" id="api-key-input" placeholder="sk-ant-api03-..." oninput="onKeyInput()" autocomplete="off" spellcheck="false"/>
+    </div>
+    <div class="apikey-note">Stored in memory only — never saved to disk or sent anywhere except api.anthropic.com. Get a key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>. Not needed when running inside Claude.ai.</div>
+  </div>
+</div>
+
+<div class="mkts">
+  <div class="mkt on" id="mkt-Stocks" onclick="setMkt('Stocks',this)"><span class="mkt-ico">📈</span>STOCKS</div>
+  <div class="mkt" id="mkt-Forex" onclick="setMkt('Forex',this)"><span class="mkt-ico">💱</span>FOREX</div>
+  <div class="mkt" id="mkt-Crypto" onclick="setMkt('Crypto',this)"><span class="mkt-ico">₿</span>CRYPTO</div>
+  <div class="mkt" id="mkt-Options" onclick="setMkt('Options',this)"><span class="mkt-ico">⚡</span>OPTIONS</div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" id="tab-text" onclick="setMode('text')">✍️ Describe setup</button>
+  <button class="tab" id="tab-img" onclick="setMode('image')">📷 Upload chart</button>
+</div>
+
+<div id="text-panel">
+  <div class="card">
+    <div class="clbl">Quick examples — tap to fill</div>
+    <div class="chips" id="chips"></div>
+    <div class="f"><label>Describe your setup</label>
+      <textarea id="f-desc" placeholder="e.g. AAPL bouncing off the 50-day MA with strong volume. RSI at 42 curling upward. Looking for continuation to 200."></textarea>
+    </div>
+    <div class="row2">
+      <div class="f"><label>Asset / pair</label><input type="text" id="f-asset" placeholder="e.g. AAPL"/></div>
+      <div class="f"><label>Current price</label><input type="text" id="f-price" placeholder="e.g. 189.40"/></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label>Account size ($)</label><input type="number" id="f-account" value="10000" min="100"/></div>
+      <div class="f"><label>Risk tolerance</label>
+        <select id="f-risk">
+          <option value="1">Conservative — 1%</option>
+          <option value="2" selected>Moderate — 2%</option>
+          <option value="5">Aggressive — 5%</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="btn-text" onclick="analyzeText()">Analyze this trade ↗</button>
+  </div>
+</div>
+
+<div id="image-panel" style="display:none">
+  <div class="card">
+    <input type="file" id="img-input" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif" style="display:none" onchange="onImgUpload(event)"/>
+    <div class="upzone" id="upzone"
+      onclick="document.getElementById('img-input').click()"
+      ondrop="onDrop(event)"
+      ondragover="event.preventDefault();this.classList.add('drag')"
+      ondragleave="this.classList.remove('drag')"
+      ondragend="this.classList.remove('drag')">
+      <div class="upzone-ico">📊</div>
+      <div class="upzone-ttl">Drop your chart here</div>
+      <div class="upzone-sub">PNG · JPG · WEBP · any platform screenshot</div>
+    </div>
+    <div id="prev-wrap" style="display:none">
+      <img id="img-prev" class="preview" alt="Chart preview"/>
+      <div class="rm" onclick="removeImg()">✕ Remove and upload a different chart</div>
+    </div>
+    <div class="row2" style="margin-top:12px">
+      <div class="f"><label>Account size ($)</label><input type="number" id="f-account-img" value="10000" min="100"/></div>
+      <div class="f"><label>Risk tolerance</label>
+        <select id="f-risk-img">
+          <option value="1">Conservative — 1%</option>
+          <option value="2" selected>Moderate — 2%</option>
+          <option value="5">Aggressive — 5%</option>
+        </select>
+      </div>
+    </div>
+    <div class="f"><label>Extra context (optional)</label>
+      <input type="text" id="f-extra" placeholder="e.g. swing trade, thinking long, 1H timeframe"/>
+    </div>
+    <button class="btn" id="btn-img" onclick="analyzeImage()" disabled>Upload a chart first ↗</button>
+  </div>
+</div>
+
+<div id="loading-area" style="display:none">
+  <div class="spin-wrap">
+    <div class="spin"></div>
+    <div class="spin-msg" id="spin-msg">Reading your setup...</div>
+  </div>
+</div>
+
+<div id="result-area"></div>
+
+<div id="hist-area" style="display:none">
+  <div class="hist">
+    <div class="clbl" style="margin-bottom:8px">Session history</div>
+    <div id="hist-list"></div>
+  </div>
+</div>
+
+<div class="pw">FLOWNCE AI · Powered by Claude · Educational use only — not financial advice</div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────────────────────
+// Works inside Claude.ai (platform handles auth) AND standalone (paste your API key above).
+const API_URL = 'https://api.anthropic.com/v1/messages';
+const MODEL   = 'claude-sonnet-4-20250514';
+
+// ── HEADERS ─────────────────────────────────────────────────────────────────
+// anthropic-dangerous-direct-browser-access lets browsers bypass CORS restrictions.
+// anthropic-version is required by the API.
+// x-api-key is only added when the user has entered a key (not needed inside Claude.ai).
+function buildHeaders(){
+  const h={
+    'Content-Type':'application/json',
+    'anthropic-version':'2023-06-01',
+    'anthropic-dangerous-direct-browser-access':'true'
+  };
+  const key=(document.getElementById('api-key-input')?.value||'').trim();
+  if(key) h['x-api-key']=key;
+  return h;
+}
+
+// ── API KEY UI ───────────────────────────────────────────────────────────────
+function toggleApiKey(){
+  const p=document.getElementById('apikey-panel');
+  p.style.display=p.style.display==='none'?'block':'none';
+}
+function onKeyInput(){
+  const key=(document.getElementById('api-key-input')?.value||'').trim();
+  const badge=document.getElementById('key-badge');
+  if(key){
+    badge.textContent='SET ✓';
+    badge.className='key-badge set';
+  }else{
+    badge.textContent='NOT SET';
+    badge.className='key-badge unset';
+  }
+}
+
+const MARKETS = {
+  Stocks:{
+    examples:['AAPL off 50MA, RSI 42 curling up','NVDA breaking 820 resistance on volume','SPY pullback to support in uptrend','TSLA oversold daily RSI 28'],
+    ctx:'Equities — RSI, MACD, moving averages, volume, earnings catalysts.'
+  },
+  Forex:{
+    examples:['EUR/USD at 1.0800 support RSI 35','GBP/USD bearish engulfing daily','USD/JPY breakout above 152','AUD/USD short the rally in downtrend'],
+    ctx:'Currency pairs — 24/5 market. Support/resistance, pips, macro data, central bank policy.'
+  },
+  Crypto:{
+    examples:['BTC at 60k weekly support oversold','ETH breaking 3200 with volume','SOL bullish flag daily chart','BNB bouncing 50MA RSI improving'],
+    ctx:'Digital assets — 24/7 high volatility. Wide stops required. Watch BTC dominance and funding rates.'
+  },
+  Options:{
+    examples:['AAPL 190 call IV rank 30 30DTE','SPY 520 put hedge before earnings','NVDA 850 call breakout play','QQQ iron condor low IV environment'],
+    ctx:'Options contracts — factor in IV rank, delta, theta decay, DTE, and earnings risk carefully.'
+  }
+};
+
+// ── STATE ───────────────────────────────────────────────────────────────────
+let market='Stocks', mode='text';
+let imgB64=null, imgMediaType='image/jpeg';
+let busy=false, analyses=[], followUpBusy=false;
+let loadTimer=null, loadIdx=0;
+let lastUserMessages=null, lastRawAnalysis='';
+
+const SPIN_MSGS=[
+  'Reading your setup...',
+  'Analyzing price action...',
+  'Calculating exact levels...',
+  'Checking risk/reward...',
+  'Building your trade plan...'
+];
+
+buildChips();
+
+// ── MARKET / MODE ───────────────────────────────────────────────────────────
+function setMkt(m,el){
+  market=m;
+  document.querySelectorAll('.mkt').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  buildChips();
+}
+function setMode(m){
+  mode=m;
+  document.getElementById('tab-text').classList.toggle('on',m==='text');
+  document.getElementById('tab-img').classList.toggle('on',m==='image');
+  document.getElementById('text-panel').style.display =m==='text' ?'block':'none';
+  document.getElementById('image-panel').style.display=m==='image'?'block':'none';
+}
+function buildChips(){
+  document.getElementById('chips').innerHTML=
+    MARKETS[market].examples.map(e=>`<div class="chip" onclick="useChip(this)">${esc(e)}</div>`).join('');
+}
+function useChip(el){
+  document.getElementById('f-desc').value=el.textContent;
+  const m=el.textContent.match(/^([A-Z0-9\/]+)/);
+  if(m&&m[1].length>1) document.getElementById('f-asset').value=m[1];
+}
+
+// ── IMAGE HANDLING ──────────────────────────────────────────────────────────
+function onDrop(e){
+  e.preventDefault();
+  document.getElementById('upzone').classList.remove('drag');
+  const f=e.dataTransfer?.files?.[0];
+  if(f&&f.type.startsWith('image/')) loadImgFile(f);
+  else showErr('Please drop a valid image file (PNG, JPG, WEBP).');
+}
+function onImgUpload(e){
+  const f=e.target.files?.[0];
+  if(f) loadImgFile(f);
+}
+function loadImgFile(file){
+  if(file.size>5*1024*1024){showErr('Image too large (max 5 MB). Please resize and try again.');return;}
+  const allowed=['image/jpeg','image/png','image/gif','image/webp'];
+  imgMediaType=allowed.includes(file.type)?file.type:'image/jpeg';
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    imgB64=ev.target.result.split(',')[1];
+    document.getElementById('img-prev').src=ev.target.result;
+    document.getElementById('prev-wrap').style.display='block';
+    document.getElementById('upzone').style.display='none';
+    const btn=document.getElementById('btn-img');
+    btn.disabled=false;
+    btn.textContent='Analyze my chart ↗';
+  };
+  reader.onerror=()=>showErr('Could not read image. Please try another file.');
+  reader.readAsDataURL(file);
+}
+function removeImg(){
+  imgB64=null;
+  lastUserMessages=null; lastRawAnalysis='';
+  document.getElementById('prev-wrap').style.display='none';
+  document.getElementById('upzone').style.display='block';
+  document.getElementById('img-input').value='';
+  const btn=document.getElementById('btn-img');
+  btn.disabled=true;
+  btn.textContent='Upload a chart first ↗';
+  document.getElementById('result-area').innerHTML='';
+}
+
+// ── LOADING ─────────────────────────────────────────────────────────────────
+function startLoading(){
+  if(loadTimer){clearInterval(loadTimer);loadTimer=null;}
+  loadIdx=0;
+  document.getElementById('spin-msg').textContent=SPIN_MSGS[0];
+  document.getElementById('loading-area').style.display='block';
+  document.getElementById('result-area').innerHTML='';
+  loadTimer=setInterval(()=>{
+    loadIdx=(loadIdx+1)%SPIN_MSGS.length;
+    document.getElementById('spin-msg').textContent=SPIN_MSGS[loadIdx];
+  },1800);
+}
+function stopLoading(){
+  clearInterval(loadTimer);loadTimer=null;
+  document.getElementById('loading-area').style.display='none';
+}
+
+// ── SYSTEM PROMPT ───────────────────────────────────────────────────────────
+function buildSys(account,riskPct){
+  const maxRisk=Math.round(account*riskPct/100);
+  return `You are FLOWNCE AI, an elite professional trade advisor. You MUST respond with ONLY a raw JSON object — no markdown, no backticks, no extra text whatsoever.
+
+JSON schema:
+{
+  "verdict": "LONG"|"SHORT"|"WAIT"|"AVOID",
+  "confidence": <1-10>,
+  "asset": "<ticker or pair>",
+  "entry": "<specific price or zone>",
+  "stopLoss": "<price — short reason>",
+  "takeProfit1": "<price — short reason>",
+  "takeProfit2": "<price — short reason>",
+  "positionSize": "<e.g. $2,000 ≈ 10 shares>",
+  "riskReward": "<e.g. 1:2.4>",
+  "maxRiskDollars": <number>,
+  "analysis": "<3-4 sentences: thesis, confirmation, invalidation>",
+  "whatToWatch": "<2-3 specific monitors while in trade>",
+  "lessonForBeginner": "<one key concept, explained simply>"
+}
+
+Market: ${market} — ${MARKETS[market].ctx}
+Account: $${Number(account).toLocaleString()} | Max risk: $${maxRisk.toLocaleString()} (${riskPct}%)
+Rules: Use WAIT if setup is unclear. Use AVOID if risk is too high. Always give specific numbers.`;
+}
+
+// ── API CALL ────────────────────────────────────────────────────────────────
+async function callAPI(messages,account,riskPct,assetHint){
+  if(busy)return;
+  busy=true;
+  startLoading();
+  setBtns(true);
+
+  try{
+    const response=await fetch(API_URL,{
+      method:'POST',
+      headers:buildHeaders(),
+      body:JSON.stringify({
+        model:MODEL,
+        max_tokens:1000,
+        system:buildSys(account,riskPct),
+        messages
+      })
+    });
+
+    let data;
+    try{
+      data=await response.json();
+    }catch(_){
+      throw new Error(`Non-JSON response from server (HTTP ${response.status}). Make sure you're using this inside Claude.ai.`);
+    }
+
+    if(!response.ok){
+      const msg=data?.error?.message||`HTTP ${response.status}`;
+      throw new Error(msg);
+    }
+
+    const rawText=(Array.isArray(data.content)?data.content:[])
+      .filter(b=>b&&b.type==='text')
+      .map(b=>b.text||'')
+      .join('')
+      .replace(/```json\s*/gi,'')
+      .replace(/```\s*/g,'')
+      .trim();
+
+    const parsed=tryParse(rawText);
+
+    if(parsed&&parsed.verdict){
+      lastUserMessages=messages;
+      lastRawAnalysis=rawText;
+      renderResult(parsed,account,riskPct);
+      analyses.unshift({asset:parsed.asset||assetHint,market,verdict:parsed.verdict});
+      renderHistory();
+    }else{
+      showErr('AI returned an unexpected format. Please rephrase your setup and try again.');
+    }
+
+  }catch(err){
+    let msg=String(err.message||err);
+    if(msg.toLowerCase().includes('failed to fetch')||msg.toLowerCase().includes('networkerror')||msg.toLowerCase().includes('load failed')){
+      const hasKey=(document.getElementById('api-key-input')?.value||'').trim().length>0;
+      msg=hasKey
+        ?'Network error — check your API key is valid and you have credits at console.anthropic.com.'
+        :'Network error — if you\'re running this outside Claude.ai, open the 🔑 API Key panel above and enter your Anthropic API key.';
+    }
+    showErr(msg);
+  }finally{
+    stopLoading();setBtns(false);busy=false;
+  }
+}
+
+function tryParse(str){
+  if(!str)return null;
+  try{return JSON.parse(str);}catch(_){}
+  const m=str.match(/\{[\s\S]*\}/);
+  if(m){try{return JSON.parse(m[0]);}catch(_){}}
+  return null;
+}
+
+function setBtns(disabled){
+  document.getElementById('btn-text').disabled=disabled;
+  const ib=document.getElementById('btn-img');
+  ib.disabled=disabled?true:(imgB64===null);
+}
+
+// ── TEXT ANALYSIS ───────────────────────────────────────────────────────────
+async function analyzeText(){
+  const desc=document.getElementById('f-desc').value.trim();
+  if(!desc){
+    const el=document.getElementById('f-desc');
+    el.classList.add('shake');
+    el.focus();
+    setTimeout(()=>el.classList.remove('shake'),400);
+    return;
+  }
+  const asset  =document.getElementById('f-asset').value.trim();
+  const rawPrice=document.getElementById('f-price').value.trim();
+  const price  =rawPrice&&!isNaN(parseFloat(rawPrice))?parseFloat(rawPrice).toString():'';
+  const account=Math.max(100,parseFloat(document.getElementById('f-account').value)||10000);
+  const riskPct=parseInt(document.getElementById('f-risk').value,10)||2;
+  const content=[
+    asset?`Asset: ${asset}`:null,
+    price?`Current price: $${price}`:null,
+    `Setup: ${desc}`
+  ].filter(Boolean).join('\n');
+  await callAPI([{role:'user',content}],account,riskPct,asset||'Trade');
+}
+
+// ── IMAGE ANALYSIS ───────────────────────────────────────────────────────────
+async function analyzeImage(){
+  if(!imgB64){showErr('Please upload a chart image first.');return;}
+  const account=Math.max(100,parseFloat(document.getElementById('f-account-img').value)||10000);
+  const riskPct=parseInt(document.getElementById('f-risk-img').value,10)||2;
+  const extra  =document.getElementById('f-extra').value.trim();
+  const text=`Trading chart attached. Market: ${market}.${extra?' Context: '+extra:''} Analyze all visible price action, trend, patterns, support/resistance, volume, and indicators. Provide a complete trade plan with specific price levels.`;
+  const messages=[{
+    role:'user',
+    content:[
+      {type:'image',source:{type:'base64',media_type:imgMediaType,data:imgB64}},
+      {type:'text',text}
+    ]
+  }];
+  await callAPI(messages,account,riskPct,'Chart');
+}
+
+// ── FOLLOW-UP ────────────────────────────────────────────────────────────────
+async function followUp(q){
+  if(busy||followUpBusy)return;
+  followUpBusy=true;
+  const area=document.getElementById('result-area');
+  const fid='fup-'+Date.now();
+  area.insertAdjacentHTML('beforeend',
+    `<div class="spin-wrap" id="${fid}"><div class="spin"></div><div class="spin-msg">Answering...</div></div>`);
+  document.getElementById(fid)?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  try{
+    // Build a proper multi-turn conversation so Claude has full context:
+    // Turn 1 → original user message (text or image + text, exactly as sent)
+    // Turn 2 → Claude's own prior analysis (the raw JSON it returned)
+    // Turn 3 → the follow-up question
+    let messages;
+    if(lastUserMessages&&lastRawAnalysis){
+      messages=[
+        ...lastUserMessages,
+        {role:'assistant',content:lastRawAnalysis},
+        {role:'user',content:q}
+      ];
+    }else{
+      // Fallback: no prior analysis stored yet — answer generically
+      messages=[{role:'user',content:q}];
+    }
+    const res=await fetch(API_URL,{
+      method:'POST',
+      headers:buildHeaders(),
+      body:JSON.stringify({
+        model:MODEL,
+        max_tokens:500,
+        system:`You are FLOWNCE AI. The user has already received a full trade analysis (shown above as JSON). Answer their follow-up in 3–5 direct sentences referencing the specific levels, asset, and verdict from that analysis. No vague language. Market: ${market}. Educational purposes only.`,
+        messages
+      })
+    });
+    let data;
+    try{data=await res.json();}
+    catch(_){throw new Error(`Non-JSON response (HTTP ${res.status})`);}
+    if(!res.ok)throw new Error(data?.error?.message||`HTTP ${res.status}`);
+    const text=(Array.isArray(data.content)?data.content:[])
+      .filter(b=>b&&b.type==='text').map(b=>b.text||'').join('').trim()||'No response.';
+    const el=document.getElementById(fid);
+    if(el)el.outerHTML=`<div class="fup-ans"><div class="fup-q">${esc(q)}</div><div class="fup-b">${esc(text).replace(/\n/g,'<br>')}</div></div>`;
+  }catch(err){
+    let msg=String(err.message||err);
+    if(msg.toLowerCase().includes('failed to fetch')||msg.toLowerCase().includes('networkerror')||msg.toLowerCase().includes('load failed')){
+      const hasKey=(document.getElementById('api-key-input')?.value||'').trim().length>0;
+      msg=hasKey?'Network error — check your API key is valid.':'Network error — add your API key in the 🔑 panel above.';
+    }
+    const el=document.getElementById(fid);
+    if(el)el.outerHTML=`<div class="err">Follow-up failed: ${esc(msg)}</div>`;
+  }finally{
+    followUpBusy=false;
+  }
+}
+
+// ── RENDER RESULT ────────────────────────────────────────────────────────────
+function renderResult(p,account,riskPct){
+  const vcMap={LONG:'vl',SHORT:'vs',WAIT:'vw',AVOID:'va'};
+  const vc=vcMap[p.verdict]||'vw';
+  const show=p.verdict==='LONG'||p.verdict==='SHORT';
+  const conf=Math.min(10,Math.max(1,parseInt(p.confidence)||5));
+  const cc=conf>=7?'var(--green)':conf>=5?'var(--amber)':'var(--red)';
+
+  const lvlsHtml=show?`
+    <div class="lvls">
+      <div class="lvl"><div class="lvl-l">Entry zone</div><div class="lvl-v ce">${esc(p.entry||'—')}</div><div class="lvl-s">Enter here</div></div>
+      <div class="lvl"><div class="lvl-l">Stop loss</div><div class="lvl-v csl">${esc(p.stopLoss||'—')}</div><div class="lvl-s">Exit if wrong</div></div>
+      <div class="lvl"><div class="lvl-l">Take profit 1</div><div class="lvl-v ct1">${esc(p.takeProfit1||'—')}</div><div class="lvl-s">First target</div></div>
+      <div class="lvl"><div class="lvl-l">Take profit 2</div><div class="lvl-v ct2">${esc(p.takeProfit2||'—')}</div><div class="lvl-s">Full target</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-l">Position size</div><div class="stat-v" style="font-size:10px">${esc(p.positionSize||'—')}</div></div>
+      <div class="stat"><div class="stat-l">Risk : Reward</div><div class="stat-v">${esc(p.riskReward||'—')}</div></div>
+      <div class="stat"><div class="stat-l">$ at risk</div><div class="stat-v" style="color:var(--red)">$${Number(p.maxRiskDollars||Math.round(account*riskPct/100)).toLocaleString()}</div></div>
+    </div>`
+    :`<div class="wait-box">⚠ Verdict: ${esc(p.verdict)} — No trade recommended. See analysis below and wait for a cleaner setup.</div>`;
+
+  const watchHtml=p.whatToWatch?`
+    <div class="tblk"><div class="tblk-l">👁 Watch while in trade</div>${esc(p.whatToWatch).replace(/\n/g,'<br>')}</div>`:'';
+
+  document.getElementById('result-area').innerHTML=`
+  <div class="result">
+    <div class="rt">
+      <div><div class="r-asset">${esc(p.asset||'Your trade')}</div><div class="r-mkt">${esc(market)} market</div></div>
+      <span class="vd ${vc}">${esc(p.verdict)}</span>
+    </div>
+    <div class="cbar">
+      <div class="crow"><span class="clbl2">AI Confidence</span><span class="cnum" style="color:${cc}">${conf}/10</span></div>
+      <div class="ctrack"><div class="cfill" style="width:${conf*10}%;background:${cc}"></div></div>
+    </div>
+    ${lvlsHtml}
+    <div class="tblk">${esc(p.analysis||'').replace(/\n/g,'<br>')}</div>
+    ${watchHtml}
+    <div class="lesson"><div class="lesson-l">📚 Key lesson</div><div class="lesson-b">${esc(p.lessonForBeginner||'').replace(/\n/g,'<br>')}</div></div>
+    <div class="div"></div>
+    <div class="fups">
+      <button class="fup" onclick="followUp('What is my exact next move right now?')">Next move ↗</button>
+      <button class="fup" onclick="followUp('What if price moves against me right after entry?')">If wrong ↗</button>
+      <button class="fup" onclick="followUp('Should I scale in or take the full position at once?')">Scale in? ↗</button>
+      <button class="fup" onclick="followUp('What news or events could impact this trade this week?')">News risks ↗</button>
+    </div>
+  </div>`;
+  document.getElementById('result-area').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── HISTORY ──────────────────────────────────────────────────────────────────
+function renderHistory(){
+  if(!analyses.length)return;
+  const vcMap={LONG:'vl',SHORT:'vs',WAIT:'vw',AVOID:'va'};
+  document.getElementById('hist-area').style.display='block';
+  document.getElementById('hist-list').innerHTML=analyses.slice(0,6).map(h=>`
+    <div class="hi">
+      <div class="hi-a">${esc(h.asset)}</div>
+      <div class="hi-m">${esc(h.market)}</div>
+      <span class="vd ${vcMap[h.verdict]||'vw'}" style="font-size:9px;padding:3px 10px">${esc(h.verdict)}</span>
+    </div>`).join('');
+}
+
+// ── UTILS ────────────────────────────────────────────────────────────────────
+function showErr(msg){
+  document.getElementById('result-area').innerHTML=`<div class="err">⚠ ${esc(String(msg||'Unknown error'))}</div>`;
+  document.getElementById('result-area').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function esc(s){
+  return String(s??'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+</script>
+</body>
+</html>
